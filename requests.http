@@ -1,0 +1,19 @@
+### 1. Kiểm tra server
+GET http://localhost:4000/api/health
+
+### 2. Lấy tất cả sản phẩm
+GET http://localhost:4000/api/products
+
+### 3. Thêm sản phẩm mới (Mong đợi 201)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+
+{
+  "name": "Nothing Phone 2",
+  "price": 15990000,
+  "category": "Nothing",
+  "stock": 20
+}
+
+### 4. Xóa sản phẩm (Mong đợi 204)
+DELETE http://localhost:4000/api/products/6
