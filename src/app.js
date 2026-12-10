@@ -1,7 +1,12 @@
 import express from "express";
 import cors from "cors";
+import { z } from "zod";
 import productRoutes from "./routes/product.routes.js";
 import categoryRoutes from "./routes/category.routes.js";
+import orderRoutes from "./routes/order.routes.js";
+import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+
+z.config(z.locales.vi()); // Lỗi tiếng Việt
 
 const app = express();
 app.use(cors());
@@ -12,10 +17,10 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/products", productRoutes);
-app.use("/api/categories", categoryRoutes); 
+app.use("/api/categories", categoryRoutes);
+app.use("/api/orders", orderRoutes);
 
-app.use((req, res) => {
-  res.status(404).json({ message: `Không tìm thấy ${req.method} ${req.originalUrl}` });
-});
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
