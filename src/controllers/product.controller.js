@@ -25,9 +25,18 @@ export function create(req, res) {
   res.status(201).json(product);
 }
 
+// PUT /api/products/:id
 export function update(req, res) {
   const index = products.findIndex((p) => p.id === Number(req.params.id));
-  if (index === -1) return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+  if (index === -1) {
+    return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+  }
+
+  // BTVN 3: Kiểm tra nếu có truyền price mà giá < 0 thì báo lỗi
+  if (req.body.price !== undefined && (typeof req.body.price !== "number" || req.body.price < 0)) {
+    return res.status(400).json({ message: "Giá không hợp lệ" });
+  }
+
   products[index] = { ...products[index], ...req.body, id: products[index].id };
   res.json(products[index]);
 }
@@ -37,4 +46,20 @@ export function remove(req, res) {
   if (index === -1) return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
   products.splice(index, 1);
   res.status(204).end();
+}
+
+// BTVN 1: PATCH /api/products/:id/stock
+export function updateStock(req, res) {
+  const index = products.findIndex((p) => p.id === Number(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+  }
+  
+  const { stock } = req.body;
+  if (typeof stock !== "number" || stock < 0) {
+    return res.status(400).json({ message: "Stock phải là số và không được âm" });
+  }
+
+  products[index].stock = stock;
+  res.json(products[index]);
 }

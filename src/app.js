@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import productRoutes from "./routes/product.routes.js";
+import categoryRoutes from "./routes/category.routes.js";
 
 const app = express();
 app.use(cors());
@@ -11,6 +12,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/products", productRoutes);
+app.use("/api/categories", categoryRoutes); 
 
 app.use((req, res) => {
   res.status(404).json({ message: `Không tìm thấy ${req.method} ${req.originalUrl}` });
